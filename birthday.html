@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Happy Birthday Abdul Rehman</title>
+  <style>
+    :root{
+      --bg-a:#151519;
+      --bg-b:#2a2b35;
+      --accent1:#d4af37; /* gold */
+      --accent2:#9b59b6; /* purple */
+      --text:#ffffff;
+    }
+    html,body{height:100%;margin:0;font-family:'Poppins',sans-serif}
+    body{
+      background:linear-gradient(120deg,var(--bg-a),var(--bg-b));
+      color:var(--text);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .stage{
+      width:min(1100px,98%);
+      height:min(760px,90vh);
+      border-radius:20px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(2,6,23,.7);
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      position:relative;
+    }
+    .headline{
+      font-size:48px;
+      font-weight:900;
+      margin:0;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      -webkit-background-clip:text;
+      color:transparent;
+      text-align:center;
+      z-index:60;
+      pointer-events:none;
+      transform-origin:center;
+    }
+    .subline{
+      margin:8px 0 20px 0;
+      font-size:20px;
+      font-weight:600;
+      color:var(--accent1);
+      text-shadow:0 0 10px rgba(212,175,55,0.4);
+    }
+    .controls{
+      display:flex;
+      gap:18px;
+      margin-top:18px;
+      z-index:90;
+    }
+    .btn{
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#111;
+      border:none;
+      font-size:15px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{transform:translateY(-3px);}
+    canvas.full{position:absolute;inset:0;width:100%;height:100%}
+
+    /* Cake container */
+    .cake-container{
+      position:relative;
+      z-index:85;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+    }
+    .cake{width:340px;height:auto;transform-origin:center;opacity:0;transform:scale(.6)}
+    .cake.show{display:flex;animation:cakeIn .7s forwards}
+    @keyframes cakeIn{to{opacity:1;transform:scale(1)}}
+
+    .flame{animation:flicker .6s infinite alternate}
+    @keyframes flicker{from{transform:scaleY(1);opacity:1}to{transform:scaleY(1.18);opacity:0.8}}
+
+    /* big overlay greetings (appears after blow) */
+    .overlay-greeting{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:95;pointer-events:none}
+    .overlay-greeting .gtext{font-size:64px;font-weight:900;color:transparent;background:linear-gradient(90deg,var(--accent1),#fff);-webkit-background-clip:text;opacity:0;transform:scale(.8);filter:drop-shadow(0 6px 40px rgba(212,175,55,0.2))}
+    .gtext.show{animation:greetIn .9s forwards}
+    @keyframes greetIn{to{opacity:1;transform:scale(1)}}
+
+    /* wish popup */
+    .wish-popup{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      background:linear-gradient(180deg,rgba(20,20,20,0.95),rgba(30,30,30,0.95));
+      padding:22px 30px;border-radius:14px;font-size:20px;font-weight:800;color:var(--accent1);z-index:99;display:none;box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      text-align:center;
+    }
+    .wish-popup span{
+      display:block;
+      font-size:16px;
+      margin-top:6px;
+      color:var(--accent2);
+      font-weight:600;
+    }
+
+    @media (max-width:900px){.headline{font-size:28px}.gtext{font-size:36px}}
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <canvas id="balloonCanvas" class="full"></canvas>
+    <canvas id="fxCanvas" class="full"></canvas>
+
+    <h1 class="headline" id="mainHeadline">Abdul Rehman</h1>
+    <div class="subline">🎉 Wished by Tayyaba</div>
+
+    <div class="cake-container" id="cakeBox">
+      <div class="cake" id="cakeSVG">
+        <!-- Cake SVG -->
+        <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#bdbdbd"/><stop offset="1" stop-color="#9b59b6"/></linearGradient>
+            <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3f3f3"/></linearGradient>
+          </defs>
+          <ellipse cx="180" cy="260" rx="120" ry="18" fill="#0b0b0b" opacity="0.3"/>
+          <g id="cakeGroup">
+            <rect x="90" y="140" width="180" height="90" rx="18" fill="url(#g1)" stroke="#222"/>
+            <rect x="110" y="110" width="140" height="40" rx="12" fill="url(#g2)" stroke="#ddd"/>
+          </g>
+          <g id="sliceGroup">
+            <path d="M180 140 L240 145 L240 220 L180 230 Z" fill="#eaeaea" stroke="#ccc"/>
+          </g>
+          <g id="candles">
+            <rect x="150" y="70" width="8" height="40" rx="3" fill="#ff6f61"/>
+            <rect x="170" y="70" width="8" height="40" rx="3" fill="#ff6f61"/>
+            <rect x="190" y="70" width="8" height="40" rx="3" fill="#ff6f61"/>
+            <g id="flames">
+              <ellipse cx="154" cy="66" rx="6" ry="9" fill="#ffd166" class="flame"/>
+              <ellipse cx="174" cy="66" rx="6" ry="9" fill="#ffd166" class="flame"/>
+              <ellipse cx="194" cy="66" rx="6" ry="9" fill="#ffd166" class="flame"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:12px;z-index:86">
+        <button class="btn" id="blowBtn">Blow Candles</button>
+        <button class="btn" id="cutBtn" disabled>Cut Cake</button>
+      </div>
+    </div>
+
+    <div class="controls" id="startControls">
+      <button class="btn" id="startBtn">Start Party 🎉</button>
+    </div>
+
+    <div class="overlay-greeting" id="overlayGreeting"><div class="gtext" id="gtext">Happy Birthday Abdul Rehman</div></div>
+    <div class="wish-popup" id="wishPopup">
+      Best Wishes 🎊 Abdul Rehman, stay blessed!
+      
+    </div>
+
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+  </div>
+
+<script>
+/* Canvas setup */
+const balloonCanvas=document.getElementById('balloonCanvas');const bctx=balloonCanvas.getContext('2d');
+const fxCanvas=document.getElementById('fxCanvas');const fctx=fxCanvas.getContext('2d');
+const stage=document.getElementById('stage');
+function resize(){[balloonCanvas,fxCanvas].forEach(c=>{c.width=stage.clientWidth;c.height=stage.clientHeight;c.style.width='100%';c.style.height='100%'});}resize();window.addEventListener('resize',resize);
+
+// Balloons: many at load
+let BW=balloonCanvas.width,BH=balloonCanvas.height;const balloons=[];
+function createBalloon(){return {x:Math.random()*BW,y:BH+Math.random()*200,r:10+Math.random()*26,color:['#bdbdbd','#9b59b6','#d4af37'][Math.floor(Math.random()*3)],vx:(Math.random()-0.5)*0.6,vy:0.6+Math.random()*1.6,tilt:Math.random()*0.6}} 
+for(let i=0;i<60;i++)balloons.push(createBalloon());
+setInterval(()=>{if(balloons.length<120)balloons.push(createBalloon());},300);
+function drawBalloons(){BW=balloonCanvas.width;BH=balloonCanvas.height;bctx.clearRect(0,0,BW,BH);for(let i=balloons.length-1;i>=0;i--){const b=balloons[i];b.x+=b.vx;b.y-=b.vy;b.tilt+=0.01; bctx.beginPath(); bctx.ellipse(b.x + Math.sin(b.tilt)*6, b.y, b.r, b.r*1.2, 0, 0, Math.PI*2); bctx.fillStyle=b.color; bctx.fill(); bctx.beginPath(); bctx.moveTo(b.x + Math.sin(b.tilt)*6, b.y + b.r*1.2); bctx.lineTo(b.x + Math.sin(b.tilt)*6, b.y + b.r*1.2 + 18); bctx.strokeStyle='rgba(255,255,255,0.12)'; bctx.stroke(); if(b.y<-60)balloons.splice(i,1);} requestAnimationFrame(drawBalloons);}drawBalloons();
+
+// Particles for poppers/confetti and fireworks
+const parts=[];function spawnPoppers(count=160){for(let i=0;i<count;i++){parts.push({x:Math.random()*BW,y:BH*0.55 + (Math.random()-0.5)*80,vx:(Math.random()-0.5)*8,vy:(Math.random()-0.9)*8,life:60+Math.random()*80,color:['#d4af37','#9b59b6','#fff'][Math.floor(Math.random()*3)],r:3+Math.random()*5})}} 
+function spawnFirework(x,y){for(let i=0;i<80;i++){parts.push({x,y,vx:(Math.random()-0.5)*6,vy:(Math.random()-0.5)*6,life:50+Math.random()*60,color:`hsl(${Math.random()*60+250},70%,70%)`,r:2+Math.random()*4})}}
+function drawParts(){fctx.clearRect(0,0,BW,BH);for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.18;p.life--;fctx.fillStyle=p.color;fctx.fillRect(p.x,p.y,p.r,p.r*1.6); if(p.life<=0||p.y>BH+40||p.x<-40||p.x>BW+40)parts.splice(i,1);}requestAnimationFrame(drawParts);}drawParts();
+
+// UI elements
+const startBtn=document.getElementById('startBtn');const cakeBox=document.getElementById('cakeBox');const bgMusic=document.getElementById('bgMusic');const blowBtn=document.getElementById('blowBtn');const cutBtn=document.getElementById('cutBtn');const wishPopup=document.getElementById('wishPopup');const overlayGreeting=document.getElementById('overlayGreeting');const gtext=document.getElementById('gtext');
+
+let fireInt=null;let popperTimeout=null;
+
+startBtn.addEventListener('click',()=>{
+  // immediate poppers + small fireworks
+  spawnPoppers(220);
+  spawnFirework(BW*0.25,BH*0.25);spawnFirework(BW*0.75,BH*0.2);
+  bgMusic.play().catch(()=>{});
+  // show cake after short delay to simulate poppers reveal
+  setTimeout(()=>{cakeBox.style.display='flex'; document.getElementById('cakeSVG').classList.add('show');},650);
+  // start periodic fireworks
+  if(fireInt)clearInterval(fireInt);fireInt=setInterval(()=>{spawnFirework(Math.random()*BW*0.9+BW*0.05,Math.random()*BH*0.35+40);},1800);
+  // disable start button
+  startBtn.disabled=true; startBtn.style.opacity=0.6;
+});
+
+// Blow candles: extinguish flames and animate greetings overlay
+blowBtn.addEventListener('click',()=>{
+  // hide flames
+  document.querySelectorAll('#flames .flame').forEach(f=>f.style.display='none');
+  // show overlay greeting big
+  gtext.classList.add('show'); overlayGreeting.style.pointerEvents='none';
+  // scatter many floating text copies across screen for 'everywhere' effect
+  for(let i=0;i<12;i++){const d=document.createElement('div');d.textContent='Happy Birthday Abdul Rehman';d.style.position='absolute';d.style.left=(10+Math.random()*80)+'%';d.style.top=(10+Math.random()*80)+'%';d.style.transform='translate(-50%,-50%) rotate('+(-10+Math.random()*20)+'deg)';d.style.fontWeight='900';d.style.fontSize=(12+Math.random()*28)+'px';d.style.color='transparent';d.style.background='linear-gradient(90deg,var(--accent1),var(--accent2))';d.style.webkitBackgroundClip='text';d.style.backgroundClip='text';d.style.opacity='0';d.style.zIndex=92;document.querySelector('.stage').appendChild(d);setTimeout(()=>{d.style.transition='all 800ms ease';d.style.opacity='1';d.style.transform+=' scale(1.02)';},80+ i*80);setTimeout(()=>{d.style.transition='all 700ms ease';d.style.opacity='0';},3300+ i*120);setTimeout(()=>d.remove(),4200+ i*120);} 
+  // enable cut button after a moment
+  blowBtn.disabled=true; cutBtn.disabled=false;
+});
+
+// Cut cake: animate slice out and show popup
+cutBtn.addEventListener('click',()=>{
+  // animate slice by transforming sliceGroup
+  const slice=document.getElementById('sliceGroup');
+  slice.style.transition='transform 900ms cubic-bezier(.2,.9,.2,1),opacity 500ms';
+  slice.style.transform='translate(140px,10px) rotate(12deg)'; slice.style.opacity='0.95';
+  // larger confetti and fireworks
+  spawnPoppers(340); spawnFirework(BW/2,BH*0.35); spawnFirework(BW*0.6,BH*0.25);
+  // show wish popup
+  wishPopup.style.display='block'; setTimeout(()=>{wishPopup.style.display='none';},4200);
+});
+
+// simple cleanup on unload
+window.addEventListener('beforeunload',()=>{if(fireInt)clearInterval(fireInt);});
+
+</script>
+</body>
+</html>
